@@ -16,9 +16,10 @@ of Atlas and the intended public surface:
 - `atlas.datalog` — Datascript projection & graph queries
 - `atlas.source` — **the way to define a system**: entries in EDN registry
   files, functions naming theirs with `^{:atlas.source/id …}`, loaded with
-  `load!`; and `atlas.meta-source/pack`, atlas's registry for
+  `load!`. `atlas.meta-source/pack`, atlas's registry for
   [meta-source](https://github.com/semantic-namespace/meta-source) in the
-  editor and CI. See [docs/source.md](docs/source.md).
+  editor and CI, is its own library,
+  [atlas-meta-source](https://github.com/semantic-namespace/atlas-meta-source). See [docs/source.md](docs/source.md).
 
 APIs may still change before 1.0, but these are exercised by the test suite and
 the example apps in `test/app/`.

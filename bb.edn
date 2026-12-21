@@ -1,20 +1,8 @@
 {:paths ["bb" "core/src" "store/src" "review/src"]
  :deps {org.clojure/data.json {:mvn/version "2.4.0"}
         io.github.semantic-namespace/diff {:git/url "https://github.com/semantic-namespace/diff"
-                                           :git/sha "f8aa005764a8d8c51cdcdc534728139b30ff4b8e"}
-        ;; bb source: atlas's registry read by meta-source, with atlas.meta-source/pack
-        io.github.semantic-namespace/meta-source {:git/url "https://github.com/semantic-namespace/meta-source"
-                                                  :git/sha "2e8eadbeab890da34a7c062d0bf6acaaa8a36056"}
-        ;; the packs for Clojure libraries (integrant's, in the smoke)
-        io.github.semantic-namespace/meta-source-packs {:git/url "https://github.com/semantic-namespace/meta-source-packs"
-                                                        :git/sha "db7440789c5fcb790cb32a4adba17a417d4d62d4"}}
- :tasks {source {:doc "meta-source (https://github.com/semantic-namespace/meta-source) on this checkout, with atlas.meta-source/pack: the project's sources read from its files (EDN registry, register! calls, annotated vars), no JVM and no code loaded. bb source <where|uses|deps|data|check|summary|serve> [arg] [--root dir] [--json] [--brief]; settings in <root>/meta-source.edn. A project of its own installs meta-source with bbin and names the pack there (see atlas.meta-source)."
-                 :requires ([meta-source.cli])
-                 :task (apply meta-source.cli/-main *command-line-args*)}
-         atlas-pack-smoke {:doc "meta-source with atlas.meta-source/pack over the cart example and register! calls: definitions, impl vars, uses, dataflow, checks, the cache, the runtime snapshot"
-                           :requires ([atlas-pack-smoke])
-                           :task (atlas-pack-smoke/-main)}
-         upgrade-check {:doc "Whether another atlas version changes what atlas does for a project: builds its registry with each version and diffs the registries and the atlas.llm-ide tools' answers. bb upgrade-check --build <qualified-fn|file.clj> [--project dir] [--from v] [--to v] [--paths p,...] [--probes file] [--out dir]; versions: current | mvn:<v> | local:<core path> | git:<sha>. From another repo: bb --config <atlas-checkout>/bb.edn upgrade-check ..."
+                                           :git/sha "f8aa005764a8d8c51cdcdc534728139b30ff4b8e"}}
+ :tasks {upgrade-check {:doc "Whether another atlas version changes what atlas does for a project: builds its registry with each version and diffs the registries and the atlas.llm-ide tools' answers. bb upgrade-check --build <qualified-fn|file.clj> [--project dir] [--from v] [--to v] [--paths p,...] [--probes file] [--out dir]; versions: current | mvn:<v> | local:<core path> | git:<sha>. From another repo: bb --config <atlas-checkout>/bb.edn upgrade-check ..."
                        :requires ([upgrade-check])
                        :task (apply upgrade-check/-main *command-line-args*)}
          upgrade-check-smoke {:doc "Runs upgrade-check on the cart example: same atlas identical, a patched atlas caught, a --probes file used. Needs the clojure CLI."

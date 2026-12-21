@@ -254,28 +254,5 @@
   (is (nil? (rt/props-for :fn/elsewhere)))
   (is (some? (rt/props-for :fn/get-cart))))
 
-;; =============================================================================
-;; REPL snapshot
-;; =============================================================================
-
-(defn- eventually [pred]
-  (let [deadline (+ (System/currentTimeMillis) 3000)]
-    (loop [] (or (pred) (when (< (System/currentTimeMillis) deadline) (Thread/sleep 50) (recur))))))
-
-(deftest watch-keeps-the-snapshot-meta-source-reads
-  (let [root (doto (java.io.File/createTempFile "atlas-snapshot" "") .delete .mkdirs)
-        path (str (io/file root ".meta-source" "packs" "atlas.edn"))
-        watch! (requiring-resolve 'atlas.meta-source/watch!)
-        unwatch! (requiring-resolve 'atlas.meta-source/unwatch!)
-        read-snap #(clojure.edn/read-string (slurp path))]
-    (try
-      (watch! path)
-      (testing "written at once, in meta-source's snapshot format, with the registry as this process has it"
-        (is (= :atlas (:pack (read-snap))))
-        (is (number? (:written (read-snap))))
-        (is (= ["app/cart_registry/functions.edn"] (get-in (read-snap) [:entities :fn/get-cart :atlas/source])))
-        (is (not-any? :atlas/impl (vals (:entities (read-snap))))))
-      (testing "rewritten after a runtime registration"
-        (registry/register! :tool/generated :atlas/execution-function #{:tier/service} {:execution-function/context [:x/y]})
-        (is (eventually #(= [:x/y] (get-in (read-snap) [:entities :tool/generated :execution-function/context])))))
-      (finally (unwatch!)))))
+;; The pack's runtime half (atlas.meta-source/watch!) is tested in
+;; atlas-meta-source.

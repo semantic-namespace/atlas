@@ -135,7 +135,8 @@ the CLI (`where`, `uses`, `deps`, `data`, `check`, `summary`), Flymake, eldoc,
 reads more than atlas: integrant systems, clojure.spec and malli, function
 contracts, Pathom, re-frame, reitit, Datascript, and a project's own rules,
 all cross-referenced by keyword. atlas's registry is one of the registries it
-reads, through `atlas.meta-source/pack`.
+reads, through `atlas.meta-source/pack`, from
+[atlas-meta-source](https://github.com/semantic-namespace/atlas-meta-source).
 
 In a project:
 
@@ -149,9 +150,9 @@ bbin install io.github.semantic-namespace/meta-source
  :src ["src"]
  :packs {atlas.meta-source/pack {}            ; atlas's registry, and its meta key
          :spec {}}                            ; and whatever else the project uses
- :deps {io.github.semantic-namespace/atlas
-        {:git/url "https://github.com/semantic-namespace/atlas"
-         :git/sha "<a commit>" :deps/root "core"}}}
+ :deps {io.github.semantic-namespace/atlas-meta-source
+        {:git/url "https://github.com/semantic-namespace/atlas-meta-source"
+         :git/sha "<a commit>"}}}
 ```
 
 ```sh
@@ -163,8 +164,8 @@ meta-source data :cart/subtotal
 For Emacs, meta-source's `emacs/meta-source.el` replaces the former
 `atlas-source.el`: see meta-source's README.
 
-In this checkout, `bb source <command>` runs meta-source with the pack, at the
-commit `bb.edn` pins: `bb source check --root <project>`.
+In an [atlas-meta-source](https://github.com/semantic-namespace/atlas-meta-source) checkout, `bb source <command>` runs meta-source
+with the pack, at the commits its `bb.edn` pins: `bb source check --root <project>`.
 
 ### What the atlas pack adds
 
@@ -261,7 +262,7 @@ Coverage of `register!` calls on real code:
 | atlas `core/src` | 520 of 536 |
 | a 535-file production app | 336 of 344 |
 
-`bb atlas-pack-smoke` checks the pack on the cart and on `register!` calls.
+atlas-meta-source's `bb smoke` checks the pack on the cart and on `register!` calls.
 
 ## Sources and the store
 
