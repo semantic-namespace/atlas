@@ -28,21 +28,10 @@ the example apps in `test/app/`.
 Usable, but interfaces are unsettled and may move or be extracted into separate
 modules. Marked `EXPERIMENTAL` in their namespace docstrings.
 
-### Adapters — `atlas.adapter.*`
-Bridges between Atlas and third-party libraries/tools. These are candidates to
-become **separate modules** so `core` carries no optional dependencies:
-
-| Namespace | Bridges to |
-|---|---|
-| `atlas.adapter.integrant` | Integrant system configs |
-| `atlas.adapter.tilakone` | tilakone FSMs ↔ atlas workflows |
-| `atlas.adapter.port-workflow` | `port.workflow/producer` multimethods |
-| `atlas.adapter.spec-qualifier` | clojure.spec → qualified map keys |
-| `atlas.adapter.overarch` | Overarch C4/UML/GraphViz export (see [docs](docs/adapter-overarch.md)) |
-| `atlas.adapter.allium` | JUXT Allium `.allium` specs, scaffold or projected from `:atlas/allium-rule` (see [docs](docs/adapter-allium-emit.md)) |
-
-Note: several adapters use `requiring-resolve` and are JVM-only despite the
-`.cljc` extension — they will not load under ClojureScript.
+### Adapters — moved to [atlas-adapters](https://github.com/semantic-namespace/atlas-adapters)
+Bridges to third-party libraries and formats (integrant, tilakone,
+port-workflow, spec-qualifier, Overarch, YAML-LD, Allium, Claude Code) are a
+separate library, so core carries no optional dependencies.
 
 ### Extension ontologies — `atlas.ontology.*`
 Higher-level vocabularies beyond the built-in entity types:

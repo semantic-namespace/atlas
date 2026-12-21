@@ -46,8 +46,8 @@ single queryable graph.
 | [Visual Explorer](visual-explorer.md) | Browser-based graph UI (v1/v2) |
 | [UI v3](ui-v3.md) | SSE-driven semantic browser (experimental) |
 | [atlas-dev module](atlas-dev-module.md) | Dev-tooling library |
-| [Overarch Adapter](adapter-overarch.md) | Export to C4/UML/GraphViz diagrams (experimental) |
-| [YAML-LD / JSON-LD Adapter](adapter-yaml-ld.md) | Export to W3C linked data / RDF (experimental) |
+| [Overarch Adapter](https://github.com/semantic-namespace/atlas-adapters/blob/main/docs/adapter-overarch.md) | Export to C4/UML/GraphViz diagrams (experimental) |
+| [YAML-LD / JSON-LD Adapter](https://github.com/semantic-namespace/atlas-adapters/blob/main/docs/adapter-yaml-ld.md) | Export to W3C linked data / RDF (experimental) |
 
 ## Modules
 
