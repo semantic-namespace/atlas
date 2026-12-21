@@ -6,9 +6,7 @@
             [app.cart :as cart-app]
             [atlas.ontology :as ontology]
             [app.pet-shop :as pet-shop-app]
-            [atlas.registry :as registry]
-            [atlas.atlas-ui.server :as ui]
-            ))
+            [atlas.registry :as registry]))
 (defn read-edn-resource
   [path]
   (-> path
@@ -37,8 +35,6 @@
 ;;  (pet-shop-app/init-registry!)
   (calendar-app/init-registry!)
 
-  ;; Start Atlas UI
-  (ui/start! registry/registry {:port 8082 :ui-version :v2})
-  (ui/stop! 8082)
-  (ui/status)
+  ;; The visual explorer is its own library, atlas-ui
+  ;; (https://github.com/semantic-namespace/atlas-ui)
   )

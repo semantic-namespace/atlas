@@ -2,7 +2,7 @@
 
 This document lists all interactive Emacs functions with their proper module-specific prefixes.
 
-> **Note:** These Emacs functions provide editor-based exploration. For browser-based visual exploration, see the [Visual Explorer docs](../docs/visual-explorer.md).
+> **Note:** These Emacs functions provide editor-based exploration. For browser-based visual exploration, see the [Visual Explorer docs](https://github.com/semantic-namespace/atlas-ui/blob/main/docs/visual-explorer.md).
 
 ## Naming Convention
 
@@ -113,7 +113,8 @@ All functions follow the pattern: `atlas-<module>-<function-name>`
 
 ## Integration with Visual Explorer
 
-These Emacs functions work alongside the browser-based Visual Explorer:
+These Emacs functions work alongside the browser-based Visual Explorer, from
+[atlas-ui](https://github.com/semantic-namespace/atlas-ui):
 
 **Start Visual Explorer from REPL:**
 ```clojure

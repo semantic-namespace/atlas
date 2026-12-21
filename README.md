@@ -271,33 +271,10 @@ and [docs/source.md](docs/source.md).
 
 ### POC Visual Explorer
 
-Two interactive visualization modes for exploring semantic registries. Start from REPL or use shadow-cljs for development:
-
-**From REPL:**
-```clojure
-(require '[atlas.atlas-ui.server :as ui])
-
-;; Version 1: Graph view (multi-aspect queries, lenses)
-(ui/start! {:ui-version :v1})  ; Opens http://localhost:8082
-
-;; Version 2: Dual map view (aspects + entities)
-(ui/start! {:ui-version :v2})  ; Opens http://localhost:8082
-```
-
-**Development with shadow-cljs:**
-```bash
-cd ui
-
-# Version 1 (port 8081)
-npx shadow-cljs watch atlas-ui
-
-# Version 2 (port 8083)
-npx shadow-cljs watch atlas-ui-v2
-```
-
-Features: interactive querying, lens-based filtering, dependency analysis, shareable URLs.
-
-See [Visual Explorer docs](docs/visual-explorer.md) for full documentation and development setup.
+A browser-based explorer for a registry (graph, aspect and entity maps, an
+SSE browser that follows the editor) is its own library,
+[atlas-ui](https://github.com/semantic-namespace/atlas-ui): `(atlas.atlas-ui.server/start!)` from the REPL that holds
+the registry.
 
 ### Emacs Integration (PoC)
 
@@ -321,7 +298,7 @@ Features: entity browsing, data flow tracing, invariant checking, completion.
 - [Examples](docs/examples.md) - Annotated example registries
 - [Sources](docs/source.md) - Defining a system: registry files, `^{:atlas.source/id …}`, meta-source
 - [Emacs Integration](docs/emacs-integration.md) - IDE support via CIDER
-- [Visual Explorer](docs/visual-explorer.md) - Browser-based graph UI
+- [atlas-ui](https://github.com/semantic-namespace/atlas-ui) - Browser-based visual explorer (its own repo)
 
 ## Example Applications
 
@@ -343,26 +320,6 @@ clojure -M:test
 
 # Build JAR
 clojure -T:build jar
-```
-
-### Visual Explorer UI
-
-See [Visual Explorer docs](docs/visual-explorer.md) for full setup. Quick start:
-
-```bash
-cd ui
-
-# Install dependencies (first time only)
-npm install
-
-# Development with hot-reload
-npx shadow-cljs watch atlas-ui    # v1 on port 8081
-# or
-npx shadow-cljs watch atlas-ui-v2  # v2 on port 8083
-
-# Compile for production
-npx shadow-cljs release atlas-ui
-npx shadow-cljs release atlas-ui-v2
 ```
 
 ## License

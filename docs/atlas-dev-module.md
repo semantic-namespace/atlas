@@ -10,7 +10,6 @@
 atlas/
 ├── core/       → io.github.semantic-namespace/atlas       (production JAR)
 ├── dev-tools/  → io.github.semantic-namespace/atlas-dev   (dev tooling JAR)
-├── ui/         → io.github.semantic-namespace/atlas-ui    (visual explorer)
 └── dev/        → local REPL scratch (not published)
 ```
 

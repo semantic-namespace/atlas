@@ -43,8 +43,8 @@ single queryable graph.
 |---|---|
 | [Emacs Integration](emacs-integration.md) | IDE support via CIDER |
 | [Keybindings](keybindings.md) | Emacs keybindings reference |
-| [Visual Explorer](visual-explorer.md) | Browser-based graph UI (v1/v2) |
-| [UI v3](ui-v3.md) | SSE-driven semantic browser (experimental) |
+| [Visual Explorer](https://github.com/semantic-namespace/atlas-ui/blob/main/docs/visual-explorer.md) | Browser-based graph UI (v1/v2, in atlas-ui) |
+| [UI v3](https://github.com/semantic-namespace/atlas-ui/blob/main/docs/ui-v3.md) | SSE-driven semantic browser (experimental, in atlas-ui) |
 | [atlas-dev module](atlas-dev-module.md) | Dev-tooling library |
 | [Overarch Adapter](https://github.com/semantic-namespace/atlas-adapters/blob/main/docs/adapter-overarch.md) | Export to C4/UML/GraphViz diagrams (experimental) |
 | [YAML-LD / JSON-LD Adapter](https://github.com/semantic-namespace/atlas-adapters/blob/main/docs/adapter-yaml-ld.md) | Export to W3C linked data / RDF (experimental) |
@@ -55,7 +55,7 @@ Atlas is a monorepo of independently-publishable libraries:
 
 - **core/** — `atlas` — the production library (registry, query, invariants, datalog)
 - **dev-tools/** — `atlas-dev` — source tracking and dev tooling
-- **ui/** — `atlas-ui` — the browser-based visual explorer
+- [atlas-ui](https://github.com/semantic-namespace/atlas-ui) — the browser-based visual explorer, its own repo
 - **emacs/** — CIDER-driven IDE integration
 
 The **cloud** service (team sync, versioning, branches) and its docs live in a

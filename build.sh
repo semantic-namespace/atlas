@@ -14,16 +14,15 @@ print_usage() {
     cat << EOF
 Usage: $0 [OPTIONS]
 
-Build and deploy atlas modules (core + dev-tools + ui)
+Build and deploy atlas modules (core + dev-tools). atlas-ui is its own repo.
 
 OPTIONS:
     -h, --help          Show this help message
     -i, --install       Build and install to local Maven (~/.m2)
     -d, --deploy        Build and deploy to Clojars
-    --all               Build all public modules (core, dev-tools, ui)
+    --all               Build all public modules (core, dev-tools)
     --core              Include core module
     --dev               Include dev-tools module
-    --ui                Include ui module
 
     No module flags = all modules.
 
@@ -32,7 +31,6 @@ EXAMPLES:
     $0 --install               # Install all to local Maven
     $0 --deploy                # Deploy all to Clojars
     $0 --install --core        # Install core only
-    $0 --deploy --ui           # Deploy ui only
 
 EOF
 }
@@ -41,7 +39,6 @@ INSTALL=false
 DEPLOY=false
 BUILD_CORE=false
 BUILD_DEV=false
-BUILD_UI=false
 HAS_MODULE_FLAG=false
 
 while [[ $# -gt 0 ]]; do
@@ -51,14 +48,13 @@ while [[ $# -gt 0 ]]; do
         -d|--deploy) DEPLOY=true; shift ;;
         --core) BUILD_CORE=true; HAS_MODULE_FLAG=true; shift ;;
         --dev) BUILD_DEV=true; HAS_MODULE_FLAG=true; shift ;;
-        --ui) BUILD_UI=true; HAS_MODULE_FLAG=true; shift ;;
         *) echo -e "${RED}Unknown option: $1${NC}"; print_usage; exit 1 ;;
     esac
 done
 
 # No module flags = build all (public) modules
 if [ "$HAS_MODULE_FLAG" = false ]; then
-    BUILD_CORE=true; BUILD_DEV=true; BUILD_UI=true
+    BUILD_CORE=true; BUILD_DEV=true
 fi
 
 # Check credentials if deploying
@@ -96,14 +92,6 @@ fi
 if [ "$BUILD_DEV" = true ]; then
     echo -e "${GREEN}━━━ atlas-dev ━━━${NC}"
     cd "$SCRIPT_DIR/dev-tools"
-    ./build-and-deploy.sh $ACTION
-    echo ""
-fi
-
-# UI
-if [ "$BUILD_UI" = true ]; then
-    echo -e "${GREEN}━━━ atlas-ui ━━━${NC}"
-    cd "$SCRIPT_DIR/ui"
     ./build-and-deploy.sh $ACTION
     echo ""
 fi

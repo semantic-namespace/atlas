@@ -57,7 +57,7 @@ Before using Emacs exploration, start your Clojure REPL and initialize the regis
 (require '[app.my-app])
 (app/init-registry!)
 
-;; Or load sample data
+;; Or load atlas-ui's sample data (atlas-ui on the classpath)
 (require '[atlas.atlas-ui.sample-registry :as sample])
 (reset! atlas.registry/registry sample/sample-registry)
 ```
@@ -70,7 +70,8 @@ Before using Emacs exploration, start your Clojure REPL and initialize the regis
 3. Press `M-F` (or `M-x atlas`) to open the menu
 
 ### Browser-based exploration (Visual Explorer)
-Optionally open the visual explorer alongside:
+Optionally open the visual explorer alongside, with
+[atlas-ui](https://github.com/semantic-namespace/atlas-ui) on the classpath:
 ```clojure
 (require '[atlas.atlas-ui.server :as ui])
 
@@ -488,9 +489,9 @@ M-x cider-jack-in
 ;; Then press M-F to open atlas menu
 ```
 
-**Terminal 2 - Shadow-cljs (optional, for UI development):**
+**Terminal 2 - Shadow-cljs (optional, for UI development, in an
+[atlas-ui](https://github.com/semantic-namespace/atlas-ui) checkout):**
 ```bash
-cd ui
 npx shadow-cljs watch atlas-ui    # or atlas-ui-v2 for v2
 ```
 
