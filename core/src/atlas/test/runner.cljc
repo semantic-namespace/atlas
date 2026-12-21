@@ -16,8 +16,23 @@
             [atlas.ontology.test-case :as test-case]
             [atlas.ontology.execution-function.executor :as executor]
             [atlas.ontology.execution-function.history :as h]
-            [atlas.adapter.integrant :as ig-adapter]
             [clojure.spec.alpha :as s]))
+
+;; ============================================================================
+;; INTEGRANT — from atlas-adapters, when a test case asks for a system
+;; ============================================================================
+
+(defn- ig-adapter
+  "atlas.adapter.integrant's var named sym, from the atlas-adapters library
+   (https://github.com/semantic-namespace/atlas-adapters). Only a run given
+   :test/ig-config needs it."
+  [sym]
+  #?(:clj  (or (try (requiring-resolve (symbol "atlas.adapter.integrant" (name sym)))
+                    (catch java.io.FileNotFoundException _ nil))
+               (throw (ex-info (str "Starting components from :test/ig-config needs atlas.adapter.integrant, "
+                                    "from io.github.semantic-namespace/atlas-adapters, on the classpath")
+                               {:missing 'atlas.adapter.integrant})))
+     :cljs (throw (ex-info ":test/ig-config is not supported in ClojureScript" {}))))
 
 ;; ============================================================================
 ;; RESOLVE COMPONENTS — mocks override, rest from subsystem
@@ -200,7 +215,8 @@
 
    Args map:
      :test/case-dev-id — the test-case's dev-id (required)
-     :test/ig-config   — integrant config map (optional, needed for :from-system)
+     :test/ig-config   — integrant config map (optional, needed for :from-system;
+                         needs atlas-adapters on the classpath)
      :test/init-key-fn — integrant init-key function (optional, default identity)
      :test/halt-key-fn — integrant halt-key function (optional, default identity)
 
@@ -220,11 +236,11 @@
                                          (or mocks {})))
         mock-keys       (set (keys component-mocks))
         sub-config      (when ig-config
-                          (ig-adapter/subsystem-config ig-config target mock-keys))
+                          ((ig-adapter 'subsystem-config) ig-config target mock-keys))
         init-fn         (or init-key-fn identity)
         halt-fn         (or halt-key-fn (fn [_ _]))
         system          (when sub-config
-                          (ig-adapter/start-system sub-config init-fn))]
+                          ((ig-adapter 'start-system) sub-config init-fn))]
     (try
       (let [ctx      (merge (resolve-components system component-mocks)
                             (build-fn-dep-ctx target mocks)
@@ -261,7 +277,7 @@
           (seq failed) (assoc :test/failed-checks (vec failed))))
       (finally
         (when (and sub-config system)
-          (ig-adapter/stop-system sub-config system halt-fn))))))
+          ((ig-adapter 'stop-system) sub-config system halt-fn))))))
 
 (defn- user-test-cases
   "All test-case dev-ids, excluding the ontology meta-entity."

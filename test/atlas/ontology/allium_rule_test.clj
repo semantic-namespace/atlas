@@ -1,12 +1,10 @@
 (ns atlas.ontology.allium-rule-test
   (:require
    [clojure.test :refer [deftest is use-fixtures testing]]
-   [clojure.string :as str]
    [atlas.registry :as registry]
    [atlas.datalog :as datalog]
    [atlas.ide :as ide]
-   [atlas.invariant :as inv]
-   [atlas.adapter.allium :as allium]))
+   [atlas.invariant :as inv]))
 
 (use-fixtures :each
   (fn [f]
@@ -90,14 +88,5 @@
              :entities [:rule/first-scan-starts-trial :rule/first-scan-starts-trial-v2]}]
            (:details v)))))
 
-(deftest emitter-projects-registered-rules
-  (seed!)
-  (let [{:keys [allium mode]} (allium/registry->allium
-                               @registry/registry
-                               {:select (fn [cid _] (contains? cid :domain/subscription))
-                                :module-name "subscription"})]
-    (is (= :project mode))
-    (is (str/includes? allium "rule FirstBankScanStartsTrial {"))
-    (is (str/includes? allium "-- atlas implemented-by: fn/start-trial"))
-    (is (not (str/includes? allium "rule StartTrial"))
-        "in :project mode the implementing fn is not scaffolded as a rule of its own")))
+;; The allium emitter over these rules is tested in atlas-adapters
+;; (atlas.adapter.allium-test).

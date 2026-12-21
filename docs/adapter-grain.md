@@ -14,7 +14,7 @@ mechanical registrations (`register-command!`, `register-query!`, …) are
 macros are never used — grain becomes the execution substrate, Atlas the
 definition layer. But that is the *endgame*, not the entry point.
 
-Where the [Overarch adapter](adapter-overarch.md) *exports* Atlas outward for
+Where the [Overarch adapter](https://github.com/semantic-namespace/atlas-adapters/blob/main/docs/adapter-overarch.md) *exports* Atlas outward for
 rendering, this adapter points the other way: Atlas is the authoring surface
 for a running system.
 
@@ -109,7 +109,7 @@ Direct consequences, not yet built:
   checkable, at both ends. Neither project alone covers the full path from
   intent to appended fact.
 - **Free renderings and upper layers** — the same registry feeds the
-  [Overarch adapter](adapter-overarch.md) (C4/UML of the grain app), the
+  [Overarch adapter](https://github.com/semantic-namespace/atlas-adapters/blob/main/docs/adapter-overarch.md) (C4/UML of the grain app), the
   visual explorer, and the business-value ontologies (commands linked to
   value propositions — vocabulary grain does not have).
 
@@ -124,7 +124,7 @@ clj-kondo hooks that need maintenance (grain's own log has bugfixes for
 theirs), broken go-to-definition on generated vars, definitions that exist
 only as expansion side-effects. Plain data keeps LSP navigation intact,
 keeps qualified keywords first-class (which the
-[YAML-LD adapter](adapter-yaml-ld.md) relies on to project identities as
+[YAML-LD adapter](https://github.com/semantic-namespace/atlas-adapters/blob/main/docs/adapter-yaml-ld.md) relies on to project identities as
 IRIs), and keeps every definition inspectable and serializable. The few
 extra lines are the price of the property the whole design argues for:
 definitions as data, not syntax.
@@ -306,14 +306,14 @@ glibc ≥ 2.36.
    event found (`:event.user/logged-in`). Remaining from this item:
    `:draft/*` aspect enrichment per domain.
 9. **Overarch rendering** — ✅ **done**: the counter registry exported
-   through the [Overarch adapter](adapter-overarch.md) and rendered with
+   through the [Overarch adapter](https://github.com/semantic-namespace/atlas-adapters/blob/main/docs/adapter-overarch.md) and rendered with
    GraphViz — `docs/adapter-overarch/grain-counter/`
    (`model.edn` + `views.edn` + concept view). Events render as data-flow
    *edge labels* between producer and consumer; the orphan
    `average-calculated` shows up visually as a dead-end command, and the
    deprecated `reset-counter` as an isolated node.
 
-   ![Grain Example Counter](adapter-overarch/grain-counter/grain-counter-concept-view.png)
+   ![Grain Example Counter](https://github.com/semantic-namespace/atlas-adapters/blob/main/docs/adapter-overarch/grain-counter/grain-counter-concept-view.png)
 
 ### Horizon 3 — scale and ecosystem
 
