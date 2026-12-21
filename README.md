@@ -100,9 +100,10 @@ function, what it reads, returns and depends on, and what uses it.*
 The same works for **JavaScript and TypeScript** code that implements or
 calls entities: a declaration names its id in its JSDoc,
 `/** @atlas.source/id :endpoint-call/order */`, and meta-source's JavaScript
-reader indexes it. atlas's JS module adds a pack checking a service's calls
-against the endpoints of another service's registry
-([js/README.md](js/README.md#meta-source-pack-endpoint-calls)).
+reader indexes it. atlas's JS module, [atlas-js](https://github.com/semantic-namespace/atlas-js),
+adds a pack checking a service's calls against the endpoints of another
+service's registry
+([its README](https://github.com/semantic-namespace/atlas-js#meta-source-pack-endpoint-calls)).
 
 ![VS Code: one registry, a Clojure and a TypeScript implementation](https://github.com/semantic-namespace/meta-source/blob/main/docs/images/vscode-polyglot.gif?raw=true)
 

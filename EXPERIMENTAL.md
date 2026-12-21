@@ -76,4 +76,4 @@ See [docs/upgrade-check.md](docs/upgrade-check.md).
 - `cloud/` — the team-sync service (separate repo; planned as a paid service).
 - `dev/` — monorepo dev harness (not shipped in any JAR).
 - `docs/internal/` — internal design notes and working documents.
-- `js/` — ClojureScript→ES-module build of core (see `js/README.md`).
+- [atlas-js](https://github.com/semantic-namespace/atlas-js) — ClojureScript→ES-module build of core, in its own repo.
