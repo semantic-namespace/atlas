@@ -278,12 +278,14 @@ the registry.
 
 ### Emacs Integration (PoC)
 
+In its own repo, [atlas-emacs](https://github.com/semantic-namespace/atlas-emacs).
+
 ![Emacs transient menu](https://github.com/user-attachments/assets/1af2d36d-6fb9-44b8-b77d-2b262e396da0)
 
 Explore registries directly from your editor via CIDER:
 
 ```elisp
-  (add-to-list 'load-path "..../semantic-namespace/atlas/emacs")
+  (add-to-list 'load-path "/path/to/atlas-emacs")
   (require 'atlas)
 M-x atlas  ; Opens transient menu
 ```
@@ -297,7 +299,7 @@ Features: entity browsing, data flow tracing, invariant checking, completion.
 - [API Reference](docs/api-reference.md) - Function reference
 - [Examples](docs/examples.md) - Annotated example registries
 - [Sources](docs/source.md) - Defining a system: registry files, `^{:atlas.source/id …}`, meta-source
-- [Emacs Integration](docs/emacs-integration.md) - IDE support via CIDER
+- [atlas-emacs](https://github.com/semantic-namespace/atlas-emacs) - Emacs integration via CIDER (its own repo)
 - [atlas-ui](https://github.com/semantic-namespace/atlas-ui) - Browser-based visual explorer (its own repo)
 - [atlas-store](https://github.com/semantic-namespace/atlas-store) - A registry's versions in git or GitHub (its own repo)
 - [atlas-review](https://github.com/semantic-namespace/atlas-review) - PR review server and `bb registry` over a store (its own repo)
