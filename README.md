@@ -63,34 +63,42 @@ Every identity and relation lives in a global registry that can be translated in
 
 ## Defining a System
 
-The way to define a system with atlas: **each entity is an entry in an EDN
-registry file, and the code that implements it is a plain function that
-names it.**
+A system is defined in **EDN files under `registry/`**, and the code that
+implements it stays plain Clojure, naming its entity with one metadata key.
+The files are the definition; two things read them:
 
-- **`registry/*.edn`** holds the entries: a map of dev-id to entry, with
-  `:atlas/type`, `:atlas/aspects` and the entity's properties. People and
-  LLMs write them; several files may describe the same entity, and they merge
-  (see [Sources](docs/source.md)).
-- **The code** names the entity it implements with one metadata key,
-  `^{:atlas.source/id :fn/validate-token}`. Nothing else in it changes, and
-  nothing in it requires atlas: clj-kondo, clojure-lsp, docstrings and the
-  REPL work as before.
-- **At startup**, `atlas.source/load!` reads the files, finds the vars that
-  name entities, and registers each with its var. It refuses a registry that
-  doesn't hold together: conflicting files, a var naming an entity no file
-  defines, a function with no var.
+- **[meta-source](https://github.com/semantic-namespace/meta-source)**, with
+  atlas's pack, reads them without running anything: in the editor (hover,
+  `M-.` to an entry or its function, `M-?` for what uses it, problems as you
+  type) and in CI (`meta-source check --fail-on error`).
+- **`atlas.source/load!`** reads them at startup and registers each entity
+  with its var, so the REPL, invariants and every tool answer from the same
+  registry.
 
-```clojure
-(atlas.source/load! ["registry/functions.edn" "registry/endpoints.edn"]
-                    '[app.auth app.cart])   ; namespaces already loaded
-```
+The pieces:
 
-- **Without running anything**, [meta-source](https://github.com/semantic-namespace/meta-source)
-  reads the same files and code: in the editor (hover, `M-.` to an entry or
-  its function, `M-?` for what uses it, problems as you type) and in CI
-  (`meta-source check --fail-on error`). atlas's registry is one of the
-  registries it reads, through `atlas.meta-source/pack`
-  ([atlas-meta-source](https://github.com/semantic-namespace/atlas-meta-source)).
+- **`registry/*.edn`**: maps of dev-id to entry, with `:atlas/type`,
+  `:atlas/aspects` and the entity's properties. People and LLMs write them.
+  An entry adds to whatever else describes the same id: several files may
+  describe one entity, each giving the keys it owns. Their facts merge per
+  key, aspects are unioned, and two values for one key are a conflict that
+  names both places, never last-write-wins
+  (see [Sources](docs/source.md#sources-and-how-they-merge)).
+- **The code**: `^{:atlas.source/id :fn/validate-token}` on a plain `defn`.
+  Nothing else changes and nothing requires atlas, so clj-kondo, clojure-lsp,
+  docstrings and the REPL work as before, and a team can adopt it one
+  function at a time.
+- **`meta-source.edn`**, at the project root, enables atlas's pack,
+  `atlas.meta-source/pack` from
+  [atlas-meta-source](https://github.com/semantic-namespace/atlas-meta-source).
+  meta-source then cross-references the registry with everything else it
+  reads (integrant, spec, malli, Pathom, re-frame and the other
+  [meta-source-packs](https://github.com/semantic-namespace/meta-source-packs)),
+  and checks atlas's invariants as rules.
+
+Both catch a registry that doesn't hold together: conflicting files, a var
+naming an entity no file defines, an execution function with no var.
+meta-source reports them as errors; `load!` refuses to register.
 
 ![Defining a system: an EDN entry, the defn that names it, meta-source checking both](docs/images/atlas-the-way.gif)
 
@@ -101,7 +109,7 @@ function, what it reads, returns and depends on, and what uses it.*
 The same works for **JavaScript and TypeScript** code that implements or
 calls entities: a declaration names its id in its JSDoc,
 `/** @atlas.source/id :endpoint-call/order */`, and meta-source's JavaScript
-reader indexes it. atlas's JS module, [atlas-js](https://github.com/semantic-namespace/atlas-js),
+reader indexes it. [atlas-js](https://github.com/semantic-namespace/atlas-js)
 adds a pack checking a service's calls against the endpoints of another
 service's registry
 ([its README](https://github.com/semantic-namespace/atlas-js#meta-source-pack-endpoint-calls)).
@@ -109,7 +117,8 @@ service's registry
 ![VS Code: one registry, a Clojure and a TypeScript implementation](https://github.com/semantic-namespace/meta-source/blob/main/docs/images/vscode-polyglot.gif?raw=true)
 
 `registry/register!` stays the registry's own API, for the REPL, for tests,
-and for code that generates entities. A project defines its system in files.
+and for code that generates entities; meta-source also reads `register!`
+calls written as data. A project defines its system in files.
 
 ## Quick Start
 
@@ -119,7 +128,7 @@ Add to your `deps.edn`:
 
 
 ```clojure
-{:deps {io.github.semantic-namespace/atlas {:mvn/version "0.1.15"}}}
+{:deps {io.github.semantic-namespace/atlas {:mvn/version "0.1.16"}}}
 ```
 
 
@@ -156,6 +165,23 @@ Add to your `deps.edn`:
   {:user/data {:id id}})
 ```
 
+Check it, with no REPL, in the editor and in CI:
+
+```clojure
+;; meta-source.edn: registry/ and src/ are read by default
+{:packs {atlas.meta-source/pack {}}
+ :deps {io.github.semantic-namespace/atlas-meta-source
+        {:git/url "https://github.com/semantic-namespace/atlas-meta-source" :git/sha "<sha>"}}}
+```
+
+```sh
+bbin install io.github.semantic-namespace/meta-source
+meta-source check --brief       # where the files and the code disagree
+meta-source uses :fn/get-user   # what names it, and what calls its var
+```
+
+Load it at startup, to query it from the running system:
+
 ```clojure
 (require '[atlas.ontology :as ont]
          '[atlas.source :as source]
@@ -165,23 +191,6 @@ Add to your `deps.edn`:
 
 (ont/register-entity-types!)
 (source/load! ["registry/system.edn"] '[app.users])
-```
-
-And, with no REPL, in the editor and in CI:
-
-```sh
-bbin install io.github.semantic-namespace/meta-source
-meta-source check --brief       # where the files and the code disagree
-meta-source uses :fn/get-user   # what names it, and what calls its var
-```
-
-```clojure
-;; meta-source.edn
-{:registry ["registry"]
- :src ["src"]
- :packs {atlas.meta-source/pack {}}
- :deps {io.github.semantic-namespace/atlas-meta-source
-        {:git/url "https://github.com/semantic-namespace/atlas-meta-source" :git/sha "<sha>"}}}
 ```
 
 ### Querying
@@ -194,7 +203,7 @@ meta-source uses :fn/get-user   # what names it, and what calls its var
 (query/find-by-aspect @registry/registry #{:domain/users :tier/service})
 
 ;; Get an entity's semantic identity
-(registry/identity-for :fn/get-user)
+(first (query/find-by-dev-id @registry/registry :fn/get-user))
 ;; => #{:atlas/execution-function :domain/users :tier/service}
 ```
 
@@ -255,42 +264,45 @@ Standard architectural tiers:
 
 Atlas enforces tier boundaries (services can't skip to foundation, etc.).
 
-## Tooling
+## Repositories
 
-### meta-source: the editor and CI
+atlas is kept thin: this repo is the registry and its ontologies, and each
+tool is a library of its own, so a project plugs in only what it uses.
 
-[meta-source](https://github.com/semantic-namespace/meta-source) is how a
-project works with its registry day to day: an indexer of the ids a codebase
-shares with its registry, for editors and CI. It shows hover, go to
-definition, find references and diagnostics over the architecture's graph
-(entities, data keys, rules, the boundaries between services), not over the
-language's symbols. Emacs (`meta-source.el`) and VS Code use it; CI runs
-`meta-source check --fail-on error`. See [Defining a System](#defining-a-system)
-and [docs/source.md](docs/source.md).
+| Repo | What it is | Depends on |
+|---|---|---|
+| **atlas** (this repo) | `core/`: registry, query, invariants, datalog, ontologies, `atlas.source`. `dev-tools/`: source tracking | |
+| [atlas-meta-source](https://github.com/semantic-namespace/atlas-meta-source) | `atlas.meta-source/pack`: the registry files and code read by [meta-source](https://github.com/semantic-namespace/meta-source), in the editor and CI | atlas, meta-source |
+| [atlas-js](https://github.com/semantic-namespace/atlas-js) | core compiled to an ES module, and a meta-source pack for JS/TS endpoint calls | atlas |
+| [atlas-adapters](https://github.com/semantic-namespace/atlas-adapters) | to and from other formats and libraries: Overarch, YAML-LD/JSON-LD, Allium, integrant, tilakone and others | atlas |
+| [atlas-store](https://github.com/semantic-namespace/atlas-store) | a registry's versions recorded in git or GitHub | nothing |
+| [atlas-review](https://github.com/semantic-namespace/atlas-review) | the PR review server, and `bb registry` / `bb registry-mcp` over a store | atlas, atlas-store |
+| [atlas-ui](https://github.com/semantic-namespace/atlas-ui) | browser-based visual explorer (PoC) | atlas |
+| [atlas-emacs](https://github.com/semantic-namespace/atlas-emacs) | Emacs over CIDER: browse, query, author; the LLM-driven Emacs daemon (PoC) | atlas, at runtime |
 
+Each pins atlas by sha and has its own CI.
 
-### POC Visual Explorer
+### Visual explorer (PoC)
 
-A browser-based explorer for a registry (graph, aspect and entity maps, an
-SSE browser that follows the editor) is its own library,
-[atlas-ui](https://github.com/semantic-namespace/atlas-ui): `(atlas.atlas-ui.server/start!)` from the REPL that holds
-the registry.
+`(atlas.atlas-ui.server/start!)` from the REPL that holds the registry, with
+[atlas-ui](https://github.com/semantic-namespace/atlas-ui) on the classpath:
+graph, aspect and entity maps, and an SSE browser that follows the editor.
 
-### Emacs Integration (PoC)
-
-In its own repo, [atlas-emacs](https://github.com/semantic-namespace/atlas-emacs).
+### Emacs (PoC)
 
 ![Emacs transient menu](https://github.com/user-attachments/assets/1af2d36d-6fb9-44b8-b77d-2b262e396da0)
 
-Explore registries directly from your editor via CIDER:
+With [atlas-emacs](https://github.com/semantic-namespace/atlas-emacs), explore
+the registry of the connected REPL:
 
 ```elisp
-  (add-to-list 'load-path "/path/to/atlas-emacs")
-  (require 'atlas)
-M-x atlas  ; Opens transient menu
+(add-to-list 'load-path "/path/to/atlas-emacs")
+(require 'atlas)
+;; M-x atlas opens the transient menu
 ```
 
-Features: entity browsing, data flow tracing, invariant checking, completion.
+Entity browsing, data flow tracing, invariant checking, completion. For the
+registry files and code without a REPL, use meta-source's `meta-source.el`.
 
 ## Documentation
 
@@ -298,11 +310,7 @@ Features: entity browsing, data flow tracing, invariant checking, completion.
 - [Core Concepts](docs/concepts.md) - Detailed concept explanations
 - [API Reference](docs/api-reference.md) - Function reference
 - [Examples](docs/examples.md) - Annotated example registries
-- [Sources](docs/source.md) - Defining a system: registry files, `^{:atlas.source/id …}`, meta-source
-- [atlas-emacs](https://github.com/semantic-namespace/atlas-emacs) - Emacs integration via CIDER (its own repo)
-- [atlas-ui](https://github.com/semantic-namespace/atlas-ui) - Browser-based visual explorer (its own repo)
-- [atlas-store](https://github.com/semantic-namespace/atlas-store) - A registry's versions in git or GitHub (its own repo)
-- [atlas-review](https://github.com/semantic-namespace/atlas-review) - PR review server and `bb registry` over a store (its own repo)
+- [Sources](docs/source.md) - Defining a system: registry files, how they merge, `^{:atlas.source/id …}`, loading, meta-source
 
 ## Example Applications
 
