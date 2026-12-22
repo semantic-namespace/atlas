@@ -210,7 +210,7 @@ with the pack, at the commits its `bb.edn` pins: `bb source check --root <projec
   every other.
   `atlas.meta-source/registry-of` turns the merged entities into atlas's
   registry, every source's facts as props, so atlas's own questions
-  (`bb registry`) answer across both. Overarch's banking example, its ids
+  ([atlas-review](https://github.com/semantic-namespace/atlas-review)'s `bb registry`) answer across both. Overarch's banking example, its ids
   given meaning in EDN:
   [semantic-namespace/overarch, `examples/banking-atlas`](https://github.com/semantic-namespace/overarch/tree/atlas-banking/examples/banking-atlas).
 
@@ -270,7 +270,7 @@ These are two different things, not two competing formats:
 
 - **Sources are input.** They are edited by people and LLMs, reviewed in
   PRs, keyed by dev-id, grouped as the authors like, and can hold comments.
-- **The store is the record.** `atlas.store`, written by CI, holds the
+- **The store is the record.** `atlas.store` ([atlas-store](https://github.com/semantic-namespace/atlas-store)), written by CI, holds the
   *evaluated* registry: authored entities, generated ones and ontologies.
   It is canonical, sorted and grouped by type for compact history.
 
@@ -290,7 +290,7 @@ generated entities. `:atlas/source` links the record back to the input.
   inside `:cart/items`, and its contract doesn't mention them.
 - **Runtime entities are only as fresh as their snapshot.** An entity made
   at runtime is seen through `atlas.meta-source/watch!`'s snapshot, current
-  while a REPL runs, with no line number. The store (`bb registry`) answers
+  while a REPL runs, with no line number. The store ([atlas-review](https://github.com/semantic-namespace/atlas-review)'s `bb registry`) answers
   for a recorded ref.
 - **Namespace refresh replaces vars.** With clj-reload or tools.namespace
   refresh, a reloaded namespace gets new vars; call `load!` again, as a

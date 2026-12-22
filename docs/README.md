@@ -56,6 +56,8 @@ Atlas is a monorepo of independently-publishable libraries:
 - **core/** — `atlas` — the production library (registry, query, invariants, datalog)
 - **dev-tools/** — `atlas-dev` — source tracking and dev tooling
 - [atlas-ui](https://github.com/semantic-namespace/atlas-ui) — the browser-based visual explorer, its own repo
+- [atlas-store](https://github.com/semantic-namespace/atlas-store) — tracks a registry's versions in git or GitHub; no dependency on core
+- [atlas-review](https://github.com/semantic-namespace/atlas-review) — the sdiff review server for atlas projects, and `bb registry` over a store
 - **emacs/** — CIDER-driven IDE integration
 
 The **cloud** service (team sync, versioning, branches) and its docs live in a

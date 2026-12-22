@@ -5,7 +5,7 @@
             [clojure.string :as str]
             [edamame.core :as e]))
 
-(def source-roots ["core/src" "store/src" "review/src"])
+(def source-roots ["core/src"])
 
 (defn- ns-name-of [file]
   (let [form (e/parse-string (slurp (str file)) {:all true :read-cond :allow :features #{:clj}})]

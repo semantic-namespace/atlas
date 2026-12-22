@@ -67,3 +67,4 @@ See [docs/upgrade-check.md](docs/upgrade-check.md).
 - `dev/` — monorepo dev harness (not shipped in any JAR).
 - `docs/internal/` — internal design notes and working documents.
 - [atlas-js](https://github.com/semantic-namespace/atlas-js) — ClojureScript→ES-module build of core, in its own repo.
+- [atlas-store](https://github.com/semantic-namespace/atlas-store) and [atlas-review](https://github.com/semantic-namespace/atlas-review) — registry versioning, and the review server and `bb registry` built on it, in their own repos.
