@@ -117,7 +117,7 @@ The tracker also works with `git diff --cached` to detect which entities are aff
 
 Unlike commit analysis (which scans files at the commit), staged analysis uses current file content — because staged changes are about to become a commit, so the working tree has the right line numbers.
 
-## Emacs Integration (atlas-recent.el)
+## Emacs Integration (atlas-recent.el, in [atlas-emacs](https://github.com/semantic-namespace/atlas-emacs))
 
 Emacs calls `handle-tool` via CIDER nREPL eval — same path as MCP.
 

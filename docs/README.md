@@ -41,7 +41,7 @@ single queryable graph.
 
 | Doc | What |
 |---|---|
-| [Emacs Integration](emacs-integration.md) | IDE support via CIDER |
+| [Emacs Integration](https://github.com/semantic-namespace/atlas-emacs/blob/main/docs/emacs-integration.md) | IDE support via CIDER, in [atlas-emacs](https://github.com/semantic-namespace/atlas-emacs) |
 | [Keybindings](keybindings.md) | Emacs keybindings reference |
 | [Visual Explorer](https://github.com/semantic-namespace/atlas-ui/blob/main/docs/visual-explorer.md) | Browser-based graph UI (v1/v2, in atlas-ui) |
 | [UI v3](https://github.com/semantic-namespace/atlas-ui/blob/main/docs/ui-v3.md) | SSE-driven semantic browser (experimental, in atlas-ui) |
@@ -58,7 +58,7 @@ Atlas is a monorepo of independently-publishable libraries:
 - [atlas-ui](https://github.com/semantic-namespace/atlas-ui) — the browser-based visual explorer, its own repo
 - [atlas-store](https://github.com/semantic-namespace/atlas-store) — tracks a registry's versions in git or GitHub; no dependency on core
 - [atlas-review](https://github.com/semantic-namespace/atlas-review) — the sdiff review server for atlas projects, and `bb registry` over a store
-- **emacs/** — CIDER-driven IDE integration
+- [atlas-emacs](https://github.com/semantic-namespace/atlas-emacs) — CIDER-driven Emacs integration, its own repo
 
 The **cloud** service (team sync, versioning, branches) and its docs live in a
 separate repo.

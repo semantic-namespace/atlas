@@ -56,8 +56,8 @@ See [docs/upgrade-check.md](docs/upgrade-check.md).
 ### Tooling surfaces
 - **UI** — moved to [atlas-ui](https://github.com/semantic-namespace/atlas-ui). Three client generations exist; **v3** (SSE browser) is the
   current direction and is experimental. v1/v2 are older PoCs.
-- **Emacs** (`emacs/`) — experimental; `atlas-llm-daemon.sh` is a machine-specific
-  example script, not a turnkey tool.
+- **Emacs** — moved to [atlas-emacs](https://github.com/semantic-namespace/atlas-emacs); experimental, and `atlas-llm-daemon.sh` is a
+  machine-specific example script, not a turnkey tool.
 - **dev-tools** (`dev-tools/`) — `atlas.source-tracker` is on-demand only (no file
   watchers), assumes the JVM cwd is the repo root.
 

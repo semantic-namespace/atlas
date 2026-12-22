@@ -15,7 +15,7 @@ Atlas is a semantic registry and tooling layer for software architecture. Instea
 - [Core Concepts](docs/concepts.md) - Compound identities, tiers, data flow
 - [API Reference](docs/api-reference.md) - Function reference
 - [Examples](docs/examples.md) - Annotated patterns
-- [Emacs Integration](docs/emacs-integration.md) - IDE support via CIDER
+- [atlas-emacs](https://github.com/semantic-namespace/atlas-emacs) - Emacs integration via CIDER (its own repo)
 - [atlas-ui](https://github.com/semantic-namespace/atlas-ui) - Browser-based visual explorer (PoC, its own repo)
 
 ## Clojure REPL Evaluation
