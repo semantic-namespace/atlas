@@ -1,6 +1,7 @@
 (ns atlas.invariant.datalog
   "DATALOG-BASED INVARIANT CHECKING"
-  (:require [atlas.datalog :as graph.datalog]))
+  (:require [atlas.datalog :as graph.datalog]
+            [atlas.datalog.protocol :as graph.protocol]))
 
 (def ^:private invariant-messages
   {:invariant/no-missing-producers "Consumed keys must have a producer or be endpoint/external input."
@@ -73,7 +74,7 @@
            (check-invariant-datalog
             db
             (fn [db] (map (fn [protocol-aspect] {:missing-protocol protocol-aspect})
-                          (graph.datalog/query-undefined-protocols db)))
+                          (graph.protocol/query-undefined-protocols db)))
             :invariant/protocol-exists
             :error)]))
 

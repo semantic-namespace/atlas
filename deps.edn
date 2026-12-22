@@ -34,6 +34,13 @@
                 lambdaisland/kaocha {:mvn/version "1.87.1366"}}
    :main-opts ["-m" "kaocha.runner"]}
 
+  ;; atlas core's ClojureScript surface compiles with no warnings
+  :cljs-check
+  {:extra-paths ["core/src" "dev/cljs"]
+   :extra-deps {org.clojure/clojurescript {:mvn/version "1.11.132"}
+                datascript/datascript {:mvn/version "1.6.5"}}
+   :main-opts ["-m" "atlas-cljs-check"]}
+
   ;; Build core library
   :build
   {:deps {io.github.clojure/tools.build {:git/tag "v0.9.6" :git/sha "8e78bcc"}}
