@@ -141,7 +141,7 @@ What gets checked:
 
 ## Step 8: Explore (Optional)
 
-For a visual view of your registry:
+For a visual view of your registry, add [atlas-ui](https://github.com/semantic-namespace/atlas-ui):
 
 ```clojure
 (require '[atlas.atlas-ui.server :as ui])

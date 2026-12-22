@@ -16,7 +16,7 @@ Atlas is a semantic registry and tooling layer for software architecture. Instea
 - [API Reference](docs/api-reference.md) - Function reference
 - [Examples](docs/examples.md) - Annotated patterns
 - [Emacs Integration](docs/emacs-integration.md) - IDE support via CIDER
-- [Visual Explorer](docs/visual-explorer.md) - Browser-based graph UI (PoC)
+- [atlas-ui](https://github.com/semantic-namespace/atlas-ui) - Browser-based visual explorer (PoC, its own repo)
 
 ## Clojure REPL Evaluation
 
@@ -59,17 +59,9 @@ clojure -M:repl
 (app/init-registry!)
 ```
 
-### Visual Explorer (PoC)
-
-```clojure
-(require '[atlas.atlas-ui.server :as ui])
-(ui/start!)  ; Opens browser at http://localhost:8082
-(ui/stop! 8082)
-```
-
 ## Code Architecture
 
-This is a **monorepo** with three libraries:
+This is a **monorepo** with two libraries; the visual explorer is its own repo, [atlas-ui](https://github.com/semantic-namespace/atlas-ui):
 
 ```
 atlas/
@@ -84,13 +76,6 @@ atlas/
 │   ├── build.clj
 │   ├── build-and-deploy.sh
 │   └── src/atlas/
-├── ui/                # atlas-ui - visual explorer (depends on core)
-│   ├── deps.edn
-│   ├── build.clj
-│   ├── build-and-deploy.sh
-│   ├── shadow-cljs.edn
-│   ├── package.json   # npm dependencies (React, shadow-cljs)
-│   └── src/
 └── test/              # Tests (run from root)
 ```
 
@@ -106,15 +91,6 @@ core/src/atlas/
 ├── ontology.cljc      # Tools, templates, discovery
 ├── graph.cljc         # Graph algorithms
 └── datalog.cljc       # Datascript backend
-```
-
-### UI Dev Tool Structure
-
-```
-ui/src/
-├── atlas/atlas_ui/    # Server-side (clj)
-├── atlas_ui/          # Client-side (cljs/cljc)
-└── atlas_ui_v2/       # V2 client
 ```
 
 ## Building & Publishing
@@ -133,32 +109,6 @@ cd core
 clojure -T:build jar         # => target/atlas-0.1.0-SNAPSHOT.jar
 clojure -T:build install     # Install to local Maven
 clojure -X:deploy            # Deploy to Clojars (uses ~/.lein/credentials.clj)
-```
-
-### Atlas UI (dev tool)
-
-**First time setup:**
-```bash
-cd ui
-npm install  # Install React, shadow-cljs, etc.
-```
-
-**Build:**
-```bash
-cd ui
-
-# Quick: Use build script (recommended)
-./build-and-deploy.sh              # Compile ClojureScript + build JAR
-./build-and-deploy.sh --install    # + install to ~/.m2
-./build-and-deploy.sh --deploy     # + deploy to Clojars
-./build-and-deploy.sh --jar-only   # Skip ClojureScript compilation (faster rebuilds)
-
-# Manual: Step by step
-npx shadow-cljs release atlas-ui       # Compile ClojureScript v1
-npx shadow-cljs release atlas-ui-v2    # Compile ClojureScript v2
-clojure -T:build jar                   # Build JAR
-clojure -T:build install               # Install to local Maven
-clojure -X:deploy                      # Deploy to Clojars
 ```
 
 ### Clojars Credentials
@@ -186,23 +136,6 @@ clojure -M:test
 
 # From root - start dev REPL with everything
 clojure -M:dev
-
-# From ui/ - start shadow-cljs watch
-cd ui && npx shadow-cljs watch atlas-ui
-```
-
-### Dependency Between Libraries
-
-In `ui/deps.edn`, the core library is referenced via `:local/root` for development:
-
-```clojure
-{:deps {io.github.semantic-namespace/atlas {:local/root "../core"}}}
-```
-
-For release, change to a published version:
-
-```clojure
-{:deps {io.github.semantic-namespace/atlas {:mvn/version "0.1.0"}}}
 ```
 
 ### Example Applications
