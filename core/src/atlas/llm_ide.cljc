@@ -69,6 +69,7 @@
             [atlas.ide.analysis :as analysis]
             [atlas.invariant :as inv]
             [atlas.datalog :as datalog]
+            [atlas.datalog.explorer :as dl.explorer]
             [atlas.history :as history]
             [clojure.spec.alpha :as s]
             [clojure.set :as set]))
@@ -438,7 +439,7 @@
   :execution-function/deps #{}
   :atlas/impl (fn [_]
                   ;; Uses cached datalog DB with precomputed aspects/deps for efficiency
-                {:gaps (datalog/query-structural-gaps (datalog/get-db) 0.5 20)})})
+                {:gaps (dl.explorer/query-structural-gaps (datalog/get-db) 0.5 20)})})
 
 (registry/register!
  :atlas.llm-ide/entity-snapshot-fast

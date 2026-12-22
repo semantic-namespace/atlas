@@ -275,9 +275,14 @@
     (remove @reachable all-fns)))
 
 ;; Delegation stubs — protocol queries moved to atlas.datalog.protocol
-(defn query-protocol-functions          [db protocol-id]    ((requiring-resolve 'atlas.datalog.protocol/query-protocol-functions) db protocol-id))
-(defn query-components-implementing-protocol [db protocol-aspect] ((requiring-resolve 'atlas.datalog.protocol/query-components-implementing-protocol) db protocol-aspect))
-(defn query-undefined-protocols         [db]                ((requiring-resolve 'atlas.datalog.protocol/query-undefined-protocols) db))
+;; JVM-only: these namespaces require atlas.datalog, so the stubs delegate
+;; lazily via requiring-resolve to avoid a load-time cycle. cljs has no
+;; requiring-resolve; cljs callers require the namespace itself.
+#?(:clj
+   (do
+     (defn query-protocol-functions          [db protocol-id]    ((requiring-resolve 'atlas.datalog.protocol/query-protocol-functions) db protocol-id))
+     (defn query-components-implementing-protocol [db protocol-aspect] ((requiring-resolve 'atlas.datalog.protocol/query-components-implementing-protocol) db protocol-aspect))
+     (defn query-undefined-protocols         [db]                ((requiring-resolve 'atlas.datalog.protocol/query-undefined-protocols) db))))
 
 ;; =============================================================================
 ;; ADVANCED QUERIES
@@ -407,16 +412,21 @@
        db))
 
 ;; Delegation stubs — explorer queries moved to atlas.datalog.explorer
-(defn query-entity-aspects             [db dev-id]                     ((requiring-resolve 'atlas.datalog.explorer/query-entity-aspects) db dev-id))
-(defn query-entity-type                [db dev-id]                     ((requiring-resolve 'atlas.datalog.explorer/query-entity-type) db dev-id))
-(defn query-entities-with-all-aspects  [db aspects]                    ((requiring-resolve 'atlas.datalog.explorer/query-entities-with-all-aspects) db aspects))
-(defn query-entities-with-any-aspect   [db aspects]                    ((requiring-resolve 'atlas.datalog.explorer/query-entities-with-any-aspect) db aspects))
-(defn query-all-entities               [db]                            ((requiring-resolve 'atlas.datalog.explorer/query-all-entities) db))
-(defn query-explorer-filter            [db aspects-and aspects-or]     ((requiring-resolve 'atlas.datalog.explorer/query-explorer-filter) db aspects-and aspects-or))
-(defn query-structural-gaps
-  ([db]                       ((requiring-resolve 'atlas.datalog.explorer/query-structural-gaps) db))
-  ([db min-similarity]        ((requiring-resolve 'atlas.datalog.explorer/query-structural-gaps) db min-similarity))
-  ([db min-similarity max-r]  ((requiring-resolve 'atlas.datalog.explorer/query-structural-gaps) db min-similarity max-r)))
+;; JVM-only: these namespaces require atlas.datalog, so the stubs delegate
+;; lazily via requiring-resolve to avoid a load-time cycle. cljs has no
+;; requiring-resolve; cljs callers require the namespace itself.
+#?(:clj
+   (do
+     (defn query-entity-aspects             [db dev-id]                     ((requiring-resolve 'atlas.datalog.explorer/query-entity-aspects) db dev-id))
+     (defn query-entity-type                [db dev-id]                     ((requiring-resolve 'atlas.datalog.explorer/query-entity-type) db dev-id))
+     (defn query-entities-with-all-aspects  [db aspects]                    ((requiring-resolve 'atlas.datalog.explorer/query-entities-with-all-aspects) db aspects))
+     (defn query-entities-with-any-aspect   [db aspects]                    ((requiring-resolve 'atlas.datalog.explorer/query-entities-with-any-aspect) db aspects))
+     (defn query-all-entities               [db]                            ((requiring-resolve 'atlas.datalog.explorer/query-all-entities) db))
+     (defn query-explorer-filter            [db aspects-and aspects-or]     ((requiring-resolve 'atlas.datalog.explorer/query-explorer-filter) db aspects-and aspects-or))
+     (defn query-structural-gaps
+       ([db]                       ((requiring-resolve 'atlas.datalog.explorer/query-structural-gaps) db))
+       ([db min-similarity]        ((requiring-resolve 'atlas.datalog.explorer/query-structural-gaps) db min-similarity))
+       ([db min-similarity max-r]  ((requiring-resolve 'atlas.datalog.explorer/query-structural-gaps) db min-similarity max-r)))))
 
 ;; =============================================================================
 ;; DSL COMPILATION
@@ -534,22 +544,26 @@
       ;; Other result format - return as is
       results)))
 
-;; Delegation stubs — protocol-oriented queries moved to atlas.datalog.protocol
-(defn query-protocol-implementers-by-domain [db]             ((requiring-resolve 'atlas.datalog.protocol/query-protocol-implementers-by-domain) db))
-(defn query-functions-using-protocol        [db protocol-kw] ((requiring-resolve 'atlas.datalog.protocol/query-functions-using-protocol) db protocol-kw))
-(defn query-protocol-usage-matrix           [db]             ((requiring-resolve 'atlas.datalog.protocol/query-protocol-usage-matrix) db))
-(defn query-integration-points              [db]             ((requiring-resolve 'atlas.datalog.protocol/query-integration-points) db))
-(defn query-pure-vs-impure-functions        [db]             ((requiring-resolve 'atlas.datalog.protocol/query-pure-vs-impure-functions) db))
-(defn query-protocol-dependency-graph       [db]             ((requiring-resolve 'atlas.datalog.protocol/query-protocol-dependency-graph) db))
-(defn query-aspect-co-occurrence            [db]             ((requiring-resolve 'atlas.datalog.protocol/query-aspect-co-occurrence) db))
-(defn query-endpoint-protocol-coverage      [db]             ((requiring-resolve 'atlas.datalog.protocol/query-endpoint-protocol-coverage) db))
+;; JVM-only, like the stubs above: requiring-resolve breaks the load-time
+;; cycle; cljs callers require atlas.datalog.protocol / atlas.datalog.impact.
+#?(:clj
+   (do
+     ;; Delegation stubs — protocol-oriented queries moved to atlas.datalog.protocol
+     (defn query-protocol-implementers-by-domain [db]             ((requiring-resolve 'atlas.datalog.protocol/query-protocol-implementers-by-domain) db))
+     (defn query-functions-using-protocol        [db protocol-kw] ((requiring-resolve 'atlas.datalog.protocol/query-functions-using-protocol) db protocol-kw))
+     (defn query-protocol-usage-matrix           [db]             ((requiring-resolve 'atlas.datalog.protocol/query-protocol-usage-matrix) db))
+     (defn query-integration-points              [db]             ((requiring-resolve 'atlas.datalog.protocol/query-integration-points) db))
+     (defn query-pure-vs-impure-functions        [db]             ((requiring-resolve 'atlas.datalog.protocol/query-pure-vs-impure-functions) db))
+     (defn query-protocol-dependency-graph       [db]             ((requiring-resolve 'atlas.datalog.protocol/query-protocol-dependency-graph) db))
+     (defn query-aspect-co-occurrence            [db]             ((requiring-resolve 'atlas.datalog.protocol/query-aspect-co-occurrence) db))
+     (defn query-endpoint-protocol-coverage      [db]             ((requiring-resolve 'atlas.datalog.protocol/query-endpoint-protocol-coverage) db))
 
-;; Delegation stubs — error impact queries moved to atlas.datalog.impact
-(defn query-transitive-reverse-dependencies [db dev-id]      ((requiring-resolve 'atlas.datalog.impact/query-transitive-reverse-dependencies) db dev-id))
-(defn query-affected-endpoints              [db entity-id]   ((requiring-resolve 'atlas.datalog.impact/query-affected-endpoints) db entity-id))
-(defn query-protocol-error-impact           [db protocol-id] ((requiring-resolve 'atlas.datalog.impact/query-protocol-error-impact) db protocol-id))
-(defn query-function-error-impact           [db function-id] ((requiring-resolve 'atlas.datalog.impact/query-function-error-impact) db function-id))
-(defn query-component-error-impact          [db component-id] ((requiring-resolve 'atlas.datalog.impact/query-component-error-impact) db component-id))
+     ;; Delegation stubs — error impact queries moved to atlas.datalog.impact
+     (defn query-transitive-reverse-dependencies [db dev-id]      ((requiring-resolve 'atlas.datalog.impact/query-transitive-reverse-dependencies) db dev-id))
+     (defn query-affected-endpoints              [db entity-id]   ((requiring-resolve 'atlas.datalog.impact/query-affected-endpoints) db entity-id))
+     (defn query-protocol-error-impact           [db protocol-id] ((requiring-resolve 'atlas.datalog.impact/query-protocol-error-impact) db protocol-id))
+     (defn query-function-error-impact           [db function-id] ((requiring-resolve 'atlas.datalog.impact/query-function-error-impact) db function-id))
+     (defn query-component-error-impact          [db component-id] ((requiring-resolve 'atlas.datalog.impact/query-component-error-impact) db component-id))))
 
 (comment
   (reset-db-cache!)

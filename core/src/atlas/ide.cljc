@@ -9,6 +9,7 @@
             [atlas.ontology :as ot]
             [atlas.query :as query]
             [atlas.datalog :as datalog]
+            [atlas.datalog.explorer :as dl.explorer]
             [atlas.ide.history :as ide.history]
             [atlas.ide.entity :as ide.entity]
             [atlas.ide.trace :as ide.trace]
@@ -770,11 +771,11 @@
   (let [query-aspects (set/union (set aspects-and) (set aspects-or))]
     (when (seq query-aspects)
       (let [db (datalog/get-db)
-            matching-dev-ids (datalog/query-explorer-filter db aspects-and aspects-or)]
+            matching-dev-ids (dl.explorer/query-explorer-filter db aspects-and aspects-or)]
         (->> matching-dev-ids
              (map (fn [dev-id]
-                    (let [entity-aspects (datalog/query-entity-aspects db dev-id)
-                          entity-type (datalog/query-entity-type db dev-id)
+                    (let [entity-aspects (dl.explorer/query-entity-aspects db dev-id)
+                          entity-type (dl.explorer/query-entity-type db dev-id)
                           shared (set/intersection query-aspects entity-aspects)
                           unique-to-entity (set/difference entity-aspects query-aspects)
                           union (set/union query-aspects entity-aspects)
@@ -804,11 +805,11 @@
         db (datalog/get-db)
         ;; Get dev-id for the query identity if it exists
         query-dev-id (:atlas/dev-id (cid/fetch compound-identity-set))
-        all-dev-ids (datalog/query-all-entities db)]
+        all-dev-ids (dl.explorer/query-all-entities db)]
     (->> all-dev-ids
          (keep (fn [dev-id]
                  (when (not= dev-id query-dev-id)
-                   (let [entity-aspects (datalog/query-entity-aspects db dev-id)
+                   (let [entity-aspects (dl.explorer/query-entity-aspects db dev-id)
                          shared (set/intersection query-aspects entity-aspects)
                          unique-to-query (set/difference query-aspects entity-aspects)
                          unique-to-entity (set/difference entity-aspects query-aspects)

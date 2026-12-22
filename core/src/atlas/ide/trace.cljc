@@ -7,6 +7,7 @@
             [atlas.invariant :as ax]
             [atlas.ontology :as ot]
             [atlas.query :as query]
+            [atlas.query.architecture :as query.arch]
             [atlas.datalog.graph :as dlg]))
 
 ;; =============================================================================
@@ -215,7 +216,7 @@
 (defn impact-of-change
   "Show what would be affected if an entity changes: its outputs and direct dependents."
   [entity-id]
-  (let [result (query/impact-of-change (cid/current-registry) (ensure-keyword entity-id) :atlas/dev-id :execution-function/deps :interface-endpoint/response)
+  (let [result (query.arch/impact-of-change (cid/current-registry) (ensure-keyword entity-id) :atlas/dev-id :execution-function/deps :interface-endpoint/response)
         entity (:entity result)
         produces (:entity/produces result)
         direct-dependents (:direct-dependents result)]

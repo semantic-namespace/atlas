@@ -45,6 +45,9 @@ clojure -M:test
 # Run specific test namespace
 clojure -M:test --focus atlas.registry-test
 
+# ClojureScript: core's browser surface compiles with no warnings
+clojure -M:cljs-check
+
 # Run tests via nREPL
 clj-nrepl-eval -p <port> "(require 'atlas.registry-test :reload) (clojure.test/run-tests 'atlas.registry-test)"
 ```
