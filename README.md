@@ -299,6 +299,8 @@ Features: entity browsing, data flow tracing, invariant checking, completion.
 - [Sources](docs/source.md) - Defining a system: registry files, `^{:atlas.source/id …}`, meta-source
 - [Emacs Integration](docs/emacs-integration.md) - IDE support via CIDER
 - [atlas-ui](https://github.com/semantic-namespace/atlas-ui) - Browser-based visual explorer (its own repo)
+- [atlas-store](https://github.com/semantic-namespace/atlas-store) - A registry's versions in git or GitHub (its own repo)
+- [atlas-review](https://github.com/semantic-namespace/atlas-review) - PR review server and `bb registry` over a store (its own repo)
 
 ## Example Applications
 

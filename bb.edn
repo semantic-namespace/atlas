@@ -1,7 +1,5 @@
-{:paths ["bb" "core/src" "store/src" "review/src"]
- :deps {org.clojure/data.json {:mvn/version "2.4.0"}
-        io.github.semantic-namespace/diff {:git/url "https://github.com/semantic-namespace/diff"
-                                           :git/sha "f8aa005764a8d8c51cdcdc534728139b30ff4b8e"}}
+{:paths ["bb" "core/src"]
+ :deps {org.clojure/data.json {:mvn/version "2.4.0"}}
  :tasks {upgrade-check {:doc "Whether another atlas version changes what atlas does for a project: builds its registry with each version and diffs the registries and the atlas.llm-ide tools' answers. bb upgrade-check --build <qualified-fn|file.clj> [--project dir] [--from v] [--to v] [--paths p,...] [--probes file] [--out dir]; versions: current | mvn:<v> | local:<core path> | git:<sha>. From another repo: bb --config <atlas-checkout>/bb.edn upgrade-check ..."
                        :requires ([upgrade-check])
                        :task (apply upgrade-check/-main *command-line-args*)}
@@ -11,15 +9,6 @@
          invariants-smoke {:doc "Runs atlas's function and DSL invariants in bb, with no Datascript, on the cart and pet-shop examples"
                            :requires ([invariants-smoke])
                            :task (invariants-smoke/-main)}
-         bb-compat {:doc "Every namespace under core, store and review loads in bb, except those in bb/jvm-only.edn"
+         bb-compat {:doc "Every namespace under core loads in bb, except those in bb/jvm-only.edn"
                     :requires ([bb-compat])
-                    :task (bb-compat/-main)}
-         registry {:doc "Registry questions from a git store checkout, no JVM. bb registry <command> <store-dir> [args] [--prefix p] [--json]. Commands: diff <old-ref> <new-ref>; timeline <from-ref> <to-ref> [dev-id]; provenance <dev-id> [--from ref] [--to ref]; blast-radius|trace-causes <ref> <dev-id>... [--hops n]; producers-of|consumers-of <ref> <data-key>; dependents|dependencies <ref> <dev-id>; gaps <ref> [--min-similarity x] [--max n]; review analyses: overview, by-aspect, entities-by-type, entity-detail, entity-position, consumer-pattern, near-intent, suggest-placement, aspect-anomalies, aspect-signature, aspect-lifecycle, bottlenecks, islands, orphans (run with no command for their arguments). From another repo: bb --config <atlas-checkout>/bb.edn registry ..."
-                   :requires ([atlas.review.cli :as cli])
-                   :task (apply cli/-main *command-line-args*)}
-         registry-mcp {:doc "The registry questions as an MCP server over stdio, for a store checkout, no JVM. bb registry-mcp <store-dir> [--prefix p]. Tools: by_aspect, entity_detail, producers_of, consumers_of, dependencies, dependents, blast_radius, trace_causes, overview, findings"
-                       :requires ([atlas.review.mcp :as mcp])
-                       :task (apply mcp/-main *command-line-args*)}
-         store-cli-smoke {:doc "Builds a throwaway git store from test/app examples and runs every registry command against it"
-                          :requires ([store-cli-smoke])
-                          :task (store-cli-smoke/-main)}}}
+                    :task (bb-compat/-main)}}}

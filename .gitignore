@@ -37,8 +37,6 @@ package-lock.json
 /.clojure-mcp/
 
 /core/.cpcache/
-/store/.cpcache/
-/store/target/
 /core/target/
 /dev-tools/target/
 /core/.nrepl-port
