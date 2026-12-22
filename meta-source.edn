@@ -1,9 +1,12 @@
 ;; meta-source (https://github.com/semantic-namespace/meta-source) on atlas
 ;; itself: the ontologies and invariants in core/src and the example apps in
-;; test/app, read with atlas's own pack from this checkout's core.
+;; test/app, read with atlas's pack (atlas-meta-source) and this checkout's core.
 ;;
 ;;   meta-source check --brief
 {:registry ["test/app/cart_registry"]
  :src ["core/src" "test/app"]
  :packs {atlas.meta-source/pack {}}
- :deps {io.github.semantic-namespace/atlas {:local/root "core"}}}
+ :deps {io.github.semantic-namespace/atlas {:local/root "core"}
+        io.github.semantic-namespace/atlas-meta-source
+               {:git/url "https://github.com/semantic-namespace/atlas-meta-source"
+                :git/sha "a06cc6d7b16b9b81bfff2b86ca7b82fd56e6d97f"}}}

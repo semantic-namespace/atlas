@@ -18,7 +18,6 @@ jobs:
           bb: 1.12.212
       - run: bb bb-compat
       - run: bb store-cli-smoke
-      - run: bb atlas-pack-smoke
       - run: bb invariants-smoke
 
   upgrade-check:

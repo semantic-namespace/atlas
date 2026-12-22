@@ -1,7 +1,7 @@
 (ns fixtures.invariant-rules.entities
   "Entities that pass and that fail each invariant carrying an
    :invariant/rule. atlas.invariant-rules-test runs the invariants' fns on
-   them; bb atlas-pack-smoke runs their rules. Both must fail the same ones.
+   them; atlas-meta-source's bb smoke runs their rules. Both must fail the same ones.
    Each has a :case/* aspect of its own: two entities with one compound
    identity would be one entity in the registry."
   (:require [atlas.registry :as registry]))

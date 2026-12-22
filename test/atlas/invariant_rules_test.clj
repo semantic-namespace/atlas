@@ -1,7 +1,7 @@
 (ns atlas.invariant-rules-test
   "An invariant's :invariant/rule fails the same entities as its
    :invariant/fn. The fns run here, on fixtures.invariant-rules.entities;
-   bb atlas-pack-smoke runs the rules on the same file."
+   atlas-meta-source's bb smoke runs the rules on the same file."
   (:require
    [clojure.test :refer [deftest is testing use-fixtures]]
    [atlas.registry :as registry]

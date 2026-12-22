@@ -89,7 +89,8 @@ names it.**
   reads the same files and code: in the editor (hover, `M-.` to an entry or
   its function, `M-?` for what uses it, problems as you type) and in CI
   (`meta-source check --fail-on error`). atlas's registry is one of the
-  registries it reads, through `atlas.meta-source/pack`.
+  registries it reads, through `atlas.meta-source/pack`
+  ([atlas-meta-source](https://github.com/semantic-namespace/atlas-meta-source)).
 
 ![Defining a system: an EDN entry, the defn that names it, meta-source checking both](docs/images/atlas-the-way.gif)
 
@@ -179,7 +180,8 @@ meta-source uses :fn/get-user   # what names it, and what calls its var
 {:registry ["registry"]
  :src ["src"]
  :packs {atlas.meta-source/pack {}}
- :deps {io.github.semantic-namespace/atlas {:mvn/version "0.1.15"}}}
+ :deps {io.github.semantic-namespace/atlas-meta-source
+        {:git/url "https://github.com/semantic-namespace/atlas-meta-source" :git/sha "<sha>"}}}
 ```
 
 ### Querying
